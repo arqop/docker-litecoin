@@ -1,0 +1,47 @@
+secrets:
+  litecoin_rpc_user:
+    environment: LITECOIN_RPC_USER
+  litecoin_rpc_password:
+    environment: LITECOIN_RPC_PASSWORD
+
+services:
+  litecoin:
+    image: ghcr.io/arqop/docker-litecoin:main
+    build:
+      context: .
+      args:
+        LITECOIN_REF: v0.21.5.8
+        LITECOIN_COMMIT: ec1b6489a900d09cf5991e220dce089c77a232a2
+    platform: linux/amd64
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 5m
+    user: "10001:10001"
+    secrets:
+      - source: litecoin_rpc_user
+        target: rpc_user
+      - source: litecoin_rpc_password
+        target: rpc_password
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "9333:9333/tcp"
+    volumes:
+      - ./litecoin-data:/var/lib/litecoin
+    networks:
+      litecoin_rpc_backend:
+        ipv4_address: 10.240.70.2
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/litecoin-cli", "-datadir=/var/lib/litecoin", "-conf=/run/litecoin/litecoin.conf", "-rpcconnect=10.240.70.2", "getblockchaininfo"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+
+networks:
+  litecoin_rpc_backend:
+    driver: bridge
+    enable_ipv6: true
+    ipam:
+      config:
+        - subnet: "10.240.70.0/24"
