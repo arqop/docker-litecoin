@@ -14,7 +14,7 @@ RUN make -C depends -j"${BUILD_JOBS}" packages="bdb openssl" NO_QT=1 NO_UPNP=1
 RUN ./autogen.sh && \
     CONFIG_SITE="$(pwd)/depends/x86_64-pc-linux-gnu/share/config.site" ./configure \
       --prefix=/usr/local --without-gui --disable-tests --disable-bench \
-      --with-incompatible-bdb && \
+      --with-incompatible-bdb --with-boost=/usr --with-boost-libdir=/usr/lib/x86_64-linux-gnu && \
     make -j"${BUILD_JOBS}" && make install DESTDIR=/out && \
     strip /out/usr/local/bin/litecoind /out/usr/local/bin/litecoin-cli
 
