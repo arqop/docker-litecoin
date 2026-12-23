@@ -3,7 +3,7 @@ ARG LITECOIN_REF=v0.21.5.8
 ARG LITECOIN_COMMIT=ec1b6489a900d09cf5991e220dce089c77a232a2
 ARG BUILD_JOBS=4
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    autoconf automake build-essential ca-certificates curl git libboost-chrono-dev \
+    autoconf automake build-essential cmake ca-certificates curl git libboost-chrono-dev \
     libboost-filesystem-dev libboost-program-options-dev libboost-system-dev \
     libboost-thread-dev libevent-dev libtool pkg-config && \
     rm -rf /var/lib/apt/lists/*
