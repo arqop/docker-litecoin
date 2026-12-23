@@ -10,7 +10,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN git clone --depth 1 --branch "${LITECOIN_REF}" https://github.com/arqop/litecoin.git /src && \
     test "$(git -C /src rev-parse HEAD)" = "${LITECOIN_COMMIT}"
 WORKDIR /src
-RUN make -C depends -j"${BUILD_JOBS}" packages="bdb openssl" NO_QT=1 NO_UPNP=1
+RUN make -C depends -j"${BUILD_JOBS}" packages="bdb openssl libevent" NO_QT=1 NO_UPNP=1
 RUN ./autogen.sh && \
     CONFIG_SITE="$(pwd)/depends/x86_64-pc-linux-gnu/share/config.site" ./configure \
       --prefix=/usr/local --without-gui --disable-tests --disable-bench \
